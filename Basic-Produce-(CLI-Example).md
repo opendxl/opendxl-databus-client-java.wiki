@@ -65,7 +65,7 @@ Optional Arguments for login | Description
 `--tenant-group` | The associated tenant group 
 `--headers` | The associated producer headers
 
-##### example
+##### example (COMPLETE FROM HERE)
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --operation login \
