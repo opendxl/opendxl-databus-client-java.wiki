@@ -2,7 +2,7 @@
 OpenDXL databus client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
 
 ```
-$ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar
+$ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar
 
 ERROR: There are not options
 Option (* = required)                  Description                            
@@ -38,13 +38,13 @@ _Note:_ ```<String: FIELD>``` are mandatory placeholders which you should respec
 ### Supported Operations
 In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
-$ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar --operation <OPERATION_ARGUMENT> ...
+$ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar --operation <OPERATION_ARGUMENT> ...
 ```
 #### Operation Arguments
-Operation Arguments | Description
------------- | -------------
-produce | produce a message to a Kafka topic.
-consume | consume a message from a Kafka topic.
+| Operation Arguments | Description                            |
+| ------------------- | -------------------------------------- |
+| produce             | produce a message to a Kafka topic.    |
+| consume             | consume a message from a Kafka topic.  |
 
 The invocation of CLI operations to get records is: `produce` -> `consume` . 
 Always first is needed to produce message to a topic and the start consuming them.
@@ -65,14 +65,16 @@ Optional Arguments for login | Description
 `--tenant-group` | The associated tenant group 
 `--headers` | The associated producer headers
 
-##### example (COMPLETE FROM HERE)
+##### example
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
---operation login \
---auth-url http://<0.0.0.0>:<PORT>/login \
---user <USER_NAME> \
---password <PASSWORD> \ 
---verify-cert-bundle cerf-file-name.crt
+--operation produce \
+--to-topic <TOPIC_NAME> \
+--brokers <0.0.0.0>:<PORT> \
+--msg <MESSAGE> \
+--tenant-group <TENANT-GROUP> \ 
+--sharding-key <KEY> \
+--partition <PARTITION-NUMBER> \
 ```
 ```json
 {
