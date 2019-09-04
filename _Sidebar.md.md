@@ -13,6 +13,6 @@
   * [DatabusProducer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/producer/DatabusProducer.html)
   * [DatabusConsumer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/consumer/DatabusConsumer.html)
 
-**CLI**
+**Sample**
 
   * [CLI example](CLI-Example)
