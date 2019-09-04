@@ -76,7 +76,7 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 --sharding-key <KEY> \
 --partition <PARTITION-NUMBER> \
 ```
-```json
+```
 {
     "code":"OK",
     "result": "SHARDING-KEY: <KEY> TOPICS:<TOPIC_NAME>-<TENANT-GROUP> PARTITION:<PARTITION-NUMBER> OFFSET:0",
