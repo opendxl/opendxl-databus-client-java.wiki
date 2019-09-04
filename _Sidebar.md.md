@@ -10,11 +10,9 @@
 
 **Main classes**
 
-  * [Producer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/producer/Producer.html)
   * [DatabusProducer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/producer/DatabusProducer.html)
-  * [Consumer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/consumer/Consumer.html)
   * [DatabusConsumer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/consumer/DatabusConsumer.html)
 
 **CLI**
 
-  * [CLI example](Basic-Produce-(CLI-Example))
+  * [CLI example](CLI-Example)
