@@ -1,5 +1,5 @@
 ## CLI (Command Line Interface)
-OpenDXL databus client can be invoked from command line for testing or checking purposes. Executing CLI like a standard Java library with no arguments, will output the help:
+OpenDXL Databus client can be invoked from command line interface (CLI) for testing or checking purposes. Executing CLI like a standard Java library with no arguments, the output shows the help:
 
 ```
 $ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar
@@ -47,23 +47,23 @@ $ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar --operation <OPERATI
 | consume             | consume a message from a Kafka topic.  |
 
 The invocation of CLI operations to get records is: `produce` -> `consume` . 
-Always first is needed to produce message to a topic and the start consuming them.
+Always first is needed to produce message to a topic and then start consuming them.
 
 #### produce
-It is an operation argument to get an identity token. The token is a prerequisite for the rest of the CLI operations. 
+It is an operation which produces a message to an specific broker with an associated topic. Optional arguments can be added to attach partition, sharding key, tenant group and header. 
 
-Mandatory Arguments for login | Description
+Mandatory Arguments for produce | Description
 ------------ | -------------
-`--to-topic` | The topic name which will send the message 
-`--msg` | The message payload
+`--to-topic` | The topic name which will send the message.
+`--msg` | The message payload.
 `--brokers` | The brokers list comma separated. Host and ports.
 
-Optional Arguments for login | Description
+Optional Arguments for produce | Description
 ------------ | -------------
-`--parition` | The partition number, valid number for partition are >= 0
-`--sharding-key` | The key associated to the message
-`--tenant-group` | The associated tenant group 
-`--headers` | The associated producer headers
+`--parition` | The partition number, valid number for partition are >= 0.
+`--sharding-key` | The key associated to the message.
+`--tenant-group` | The associated tenant group.
+`--headers` | The associated producer headers.
 
 ##### example
 ```
