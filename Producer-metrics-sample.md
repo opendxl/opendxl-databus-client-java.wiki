@@ -137,17 +137,27 @@ to get the producer metrics for an associated clientId and also calls `getProduc
 
 The producer metrics associated to a clientId obtained are the following:
 
-| Operation Arguments | Description                            |
+| Metric Name | Description                            |
 | ------------------- | -------------------------------------- |
-| produce             | produce a message to a Kafka topic.    |
-| consume             | consume a message from a Kafka topic.  |
+| record-send-total             | The total number of records sent. |
+| record-send-rate             | The average number of records sent per second. |
+| record-size-avg             | The average record size. |
+| record-size-max             | The maximum record size. |
+| record-error-total             | The total number of record sends that resulted in errors.  |
+| record-error-rate             | The average per-second number of record sends that resulted in errors.  |
+| batch-size-max             | The max number of bytes sent per partition per-request.  |
+| batch-size-avg             | The average number of bytes sent per partition per-request.  |
 
 The producer metrics associated to a clientId and a topicId are:
 
-| Operation Arguments | Description                            |
+| Metric Name | Description                            |
 | ------------------- | -------------------------------------- |
-| produce             | produce a message to a Kafka topic.    |
-| consume             | consume a message from a Kafka topic.  |
+| record-send-total             | The total number of records sent for a topic.    |
+| record-send-rate              | The average number of records sent per second for a topic.  |
+| record-error-total             | The total number of record sends that resulted in errors for a topic.  |
+| record-error-rate             | The average per-second number of record sends that resulted in errors for a topic.  |
+| byte-total             | The total number of bytes sent for a topic.  |
+| byte-rate             | The average number of bytes sent per second for a topic.  |
 
 Futher information about Kafka monitoring and metrics can be found [here](https://kafka.apache.org/documentation/#monitoring).
 
@@ -188,4 +198,3 @@ PRODUCER METRICS TOPIC topic1 AVG BYTES PER SEC: 8610098.517938748 bytes/sec
 
 **************************************************************************************
 ```
-
