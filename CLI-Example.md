@@ -58,12 +58,12 @@ Mandatory Arguments for produce | Description
 `--msg` | The message payload.
 `--brokers` | The brokers list comma separated. Host and ports.
 
-Optional Arguments for produce | Description
------------- | -------------
-`--parition` | The partition number, valid number for partition are >= 0.
-`--sharding-key` | The key associated to the message.
-`--tenant-group` | The associated tenant group.
-`--headers` | The associated producer headers.
+Optional Arguments for produce | Description | Default value
+------------ | -----------------------------------------------------------|
+`--parition` | The partition number, valid number for partition are >= 0. | Blank, which assignes any kafka valid partition created.
+`--sharding-key` | The key associated to the message. | Blank with empty string
+`--tenant-group` | The associated tenant group. | Blank with empty string
+`--headers` | The associated producer headers. | Blank with empty string
 
 ##### example
 ```
