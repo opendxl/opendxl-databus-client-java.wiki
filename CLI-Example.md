@@ -2,7 +2,7 @@
 OpenDXL Databus client can be invoked from command line interface (CLI) for testing or checking purposes. Executing CLI like a standard Java library with no arguments, the output shows the help:
 
 ```
-$ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar
+$ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar
 
 ERROR: There are not options
 Option (* = required)                  Description                            
@@ -38,7 +38,7 @@ _Note:_ ```<String: FIELD>``` are mandatory placeholders which you should respec
 ### Supported Operations
 In order to get records from Databus client, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
-$ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar --operation <OPERATION_ARGUMENT> ...
+$ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar --operation <OPERATION_ARGUMENT> ...
 ```
 #### Operation Arguments
 | Operation Arguments | Description                            |
