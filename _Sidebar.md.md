@@ -15,10 +15,6 @@
   * [Consumer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/consumer/Consumer.html)
   * [DatabusConsumer](https://opendxl.github.io/opendxl-databus-client-java/docs/javadoc/com/opendxl/databus/consumer/DatabusConsumer.html)
 
-**Consumer Examples**
+**CLI**
 
-  * [Consume CLI example]
-
-**Producer Examples**
-
-  * [Produce CLI example](Basic-Produce-(CLI-Example))
+  * [CLI example](Basic-Produce-(CLI-Example))
