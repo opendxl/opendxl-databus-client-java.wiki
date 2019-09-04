@@ -36,7 +36,7 @@ Option (* = required)                  Description
 _Note:_ ```<String: FIELD>``` are mandatory placeholders which you should respectively replace with the correct field name. ```[String: FIELD]``` are optional placeholders which you should respectively replace with the correct field name. 
 
 ### Supported Operations
-In order to get records from Streaming Service, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
+In order to get records from Databus client, the user has to invoke a few CLI operations. Operations arguments are placed after `--operation` option. For instance:
 ```
 $ java -jar opendxldatabusclient-java-sdk-<VERSION>-all.jar --operation <OPERATION_ARGUMENT> ...
 ```
@@ -78,15 +78,23 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 ```
 ```json
 {
-	"code": "200",
-	"result": <TOKEN>,
-	"options": {
-		"password": ["PASSWORD"],
-		"auth-url": ["http://<0.0.0.0>:<PORT>/login"],
-		"verify-cert-bundle": ["cerf-file-name.crt"],
-		"user": ["USER_NAME"],
-		"http-proxy": [""]
-	}
+    "code":"OK",
+    "result": "SHARDING-KEY: <KEY> TOPICS:<TOPIC_NAME>-<TENANT-GROUP> PARTITION:<PARTITION-NUMBER> OFFSET:0",
+    "options":{
+        "[to-topic]":[<TOPIC_NAME>],
+        "[brokers]":[<0.0.0.0>:<PORT> ],
+        "[msg]":[<MESSAGE>],
+        "[consume-timeout]":[15000],
+        "[headers]":[""],
+        "[cg]":[],
+        "[sharding-key]":[<KEY>],
+        "[from-topic]":[],
+        "[tenant-group]":[<TENANT-GROUP>],
+        "[partition]":[<PARTITION-NUMBER>],
+        "[consume-records]":[1],
+        "[operation]":["produce"],
+        "[config]":[]
+    }
 }
 ```
 
