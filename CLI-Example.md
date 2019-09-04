@@ -53,7 +53,7 @@ Always first is needed to produce message to a topic and then start consuming th
 It is an operation which produces a message to an specific broker with an associated topic. Optional arguments can be added to attach partition, sharding key, tenant group and header. 
 
 |Mandatory Arguments for produce | Description|
------------- | ------------- |
+|------------ | ------------- |
 |`--to-topic` | The topic name which will send the message.|
 |`--msg` | The message payload.|
 |`--brokers` | The brokers list comma separated. Host and ports.|
