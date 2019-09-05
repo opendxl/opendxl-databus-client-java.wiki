@@ -43,8 +43,8 @@ $ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar --operation <OPERATION_A
 #### Operation Arguments
 | Operation Arguments | Description                            |
 | ------------------- | -------------------------------------- |
-| produce             | produce a message to a Kafka topic.    |
-| consume             | consume a message from a Kafka topic.  |
+| `--produce`             | produce a message to a Kafka topic.    |
+| `--consume`             | consume a message from a Kafka topic.  |
 
 The invocation of CLI operations to get records is: `produce` -> `consume` . 
 Always first is needed to produce message to a topic and then start consuming them.
