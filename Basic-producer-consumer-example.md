@@ -1,6 +1,6 @@
 ## Producer Consumer Example
 
-This sample demonstrates how to produce and consume messages from the DXL Data client by using a DatabusProducer and DatabusConsumer in a running Kafka cluster. 
+This sample demonstrates how to produce and consume messages from the DXL Databus client by using a DatabusProducer and DatabusConsumer in a running Kafka cluster. 
 
 Code highlights are shown below:
 
@@ -144,7 +144,7 @@ After that, the `startExample()` method creates a DatabusConsumer instance to  c
     }
 ```
 
-DatabusConsumer and DatabusProducer are created with configurarions maps given as parameters.
+DatabusConsumer and DatabusProducer are created with configurarion maps given as parameters.
 
 DatabusConsumer recieves the following configuration:
 
@@ -162,5 +162,6 @@ DatabusProducer recieves the following configuration:
 | ------------------- | -------------------------------------- |
 | `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
 | `CLIENT_ID_CONFIG`            | The related clientId. |
-| `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch |
-| `BATCH_SIZE_CONFIG`            | The related clientId. |
+| `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch. |
+| `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
+that will be used for each batch. |
