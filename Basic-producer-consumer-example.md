@@ -165,3 +165,9 @@ DatabusProducer recieves the following configuration:
 | `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch. |
 | `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
 that will be used for each batch. |
+
+After that the consumer suscribes to a topic in the folling line:
+
+```java
+    this.consumer.subscribe(Collections.singletonList(consumerTopic));
+```
