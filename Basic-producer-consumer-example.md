@@ -327,3 +327,36 @@ Finally when sample stops flush and close method are called.
 Flush method method makes all buffered records immediately available to send and blocks on the completion of the requests associated with these records. Flush gives a convenient way to ensure all previously sent messages have actually completed.
 
 Close method closes producer and frees resources such as connections, threads, and buffers associated with the producer.
+
+### Run the sample
+#### Prerequisites
+* Java Development Kit 8 (JDK 8) or later. 
+
+#### Running
+To run this sample execute the runsample script as follows:
+```
+$ ./runsample sample.BasicConsumerProducerExample
+```
+
+The output shows:
+
+```
+Zookeeper node started: localhost:2181
+Kafka broker started: localhost:9092
+Consumer started
+Producer started
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720470608 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:30.608
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720470608 TOPIC:topic1 PARTITION:4 OFFSET:0
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720471866 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:31.866
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720471866 TOPIC:topic1 PARTITION:5 OFFSET:0
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720472871 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:32.870
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720472871 TOPIC:topic1 PARTITION:3 OFFSET:0
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720473871 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:33.871
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720473871 TOPIC:topic1 PARTITION:0 OFFSET:0
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720474876 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:34.876
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720474876 TOPIC:topic1 PARTITION:1 OFFSET:0
+[CONSUMER <- KAFKA][MSG RCEIVED] ID 1567720474876 TOPIC:topic1 KEY:1567720474876 PARTITION:1 OFFSET:0 TIMESTAMP:1567720474876 HEADERS:[] PAYLOAD:Hello World at:2019-09-05T18:54:34.876
+[PPODUCER -> KAFKA][SENDING MSG] ID 1567720475880 TOPIC:topic1 PAYLOAD:Hello World at:2019-09-05T18:54:35.880
+[PRODUCER <- KAFKA][OK MSG SENT] ID 1567720475880 TOPIC:topic1 PARTITION:1 OFFSET:1
+[CONSUMER <- KAFKA][MSG RCEIVED] ID 1567720475880 TOPIC:topic1 KEY:1567720475880 PARTITION:1 OFFSET:1 TIMESTAMP:1567720475880 HEADERS:[] PAYLOAD:Hello World at:2019-09-05T18:54:35.880
+```
