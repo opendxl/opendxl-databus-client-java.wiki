@@ -18,7 +18,7 @@ for API documentation and examples.
 
 ## Installation
 
-To start using the OpenDXL Streaming Native Java Client Library:
+To start using the OpenDXL Databus Java Client Library:
 
 * Download the [Latest Release](https://github.com/opendxl/opendxl-databus-client-java/releases/latest)
 * Extract the release .zip file
