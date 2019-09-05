@@ -120,7 +120,7 @@ Code highlights are shown below:
 
 The first step is instance the Kafka cluster to run the example.
 The constructor method `ProducerMetricsExample()` is in charge to do that.
-After that, the `startExample()` method creates a DatabusConsumer instance to  calling `getConsumer()`  method. For producer is the same approach, calling the method `getProducer()` to create an instance of DatabusProducer.
+This also method creates a DatabusConsumer instance to  calling `getConsumer()`  method. For producer is the same approach, calling the method `getProducer()` to create an instance of DatabusProducer.
 
 
 ```java
@@ -173,7 +173,7 @@ After that the consumer suscribes to a topic in the following line:
 ```
 
 After the `BasicConsumerProducerExample()` constructor is executed, the 
-`startExample()` method is called. This method calls two internal methods for producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
+`startExample()` method is called. This method calls two internal methods for the producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
 
 Here in detail both methods will be explained:
 
@@ -220,7 +220,7 @@ private Runnable getConsumerTask() {
     }
 ```
 
-Consumer runs until sample is stopped or an exception is triggered. When this happend the while loop breaks. Until that, the consumer polls the produced records.
+Consumer thread runs until sample is stopped or an exception is triggered. When this happen the while loop breaks. Until that, the consumer polls the produced records.
 
 ```java
     final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
