@@ -150,17 +150,17 @@ DatabusConsumer recieves the following configuration:
 
 | Config Parameter Name | Description                            |
 | ------------------- | -------------------------------------- |
-| BOOTSTRAP_SERVERS_CONFIG            | The Kafka broker and port to listen. |
-| GROUP_ID_CONFIG            | The consumer group associated. |
-| ENABLE_AUTO_COMMIT_CONFIG             | If autocommit be enable or no. |
-| SESSION_TIMEOUT_MS_CONFIG             | The hearbeat interval in ms to check if the Kakfa broker is alive. |
-| CLIENT_ID_CONFIG             | The related clientId. |
+| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
+| `GROUP_ID_CONFIG`            | The consumer group associated. |
+| `ENABLE_AUTO_COMMIT_CONFIG`             | If autocommit be enable or no. |
+| `SESSION_TIMEOUT_MS_CONFIG`             | The hearbeat interval in ms to check if the Kakfa broker is alive. |
+| `CLIENT_ID_CONFIG`             | The related clientId. |
 
 DatabusProducer recieves the following configuration:
 
 | Config Parameter Name | Description                            |
 | ------------------- | -------------------------------------- |
-| BOOTSTRAP_SERVERS_CONFIG            | The Kafka broker and port to listen. |
-| CLIENT_ID_CONFIG            | The related clientId. |
-| LINGER_MS_CONFIG             | The amount of time in ms to wait for additional messages before sending the current batch |
-| BATCH_SIZE_CONFIG            | The related clientId. |
+| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
+| `CLIENT_ID_CONFIG`            | The related clientId. |
+| `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch |
+| `BATCH_SIZE_CONFIG`            | The related clientId. |
