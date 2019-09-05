@@ -16,5 +16,5 @@
 **Examples**
 
   * [CLI example](CLI-Example)
-  * [Producer metrics example](Producer-metrics-sample)
   * [Basic producer-consumer example](Basic-producer-consumer-example)
+  * [Producer metrics example](Producer-metrics-sample)
