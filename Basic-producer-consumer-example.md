@@ -173,7 +173,7 @@ After that the consumer suscribes to a topic in the following line:
 ```
 
 After the `BasicConsumerProducerExample()` constructor is executed, the 
-`startExample()`. This method calls two internal methods for producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
+`startExample()` method is called. This method calls two internal methods for producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
 
 Here in detail both methods will be explained:
 
