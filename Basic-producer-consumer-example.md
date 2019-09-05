@@ -12,23 +12,6 @@ Code highlights are shown below:
         new BasicConsumerProducerExample().startExample();
     }
 
-     public void startExample() throws InterruptedException {
-        Runnable consumerTask = getConsumerTask();
-        Runnable producerTask = getProducerTask();
-
-        executor.submit(consumerTask);
-        executor.submit(producerTask);
-
-        Runtime.getRuntime().addShutdownHook(
-                new Thread(
-                        new Runnable() {
-                            public void run() {
-                                stopExample(executor);
-                                LOG.info("Example finished");
-                            }
-                        }));
-    }
-
     public BasicConsumerProducerExample() {
         // Start Kafka cluster
         ClusterHelper
@@ -48,6 +31,23 @@ Code highlights are shown below:
         //this.consumer.subscribe(Arrays.asList("topic1","topic2"));
 
         this.executor = Executors.newFixedThreadPool(2);
+    }
+
+    public void startExample() throws InterruptedException {
+        Runnable consumerTask = getConsumerTask();
+        Runnable producerTask = getProducerTask();
+
+        executor.submit(consumerTask);
+        executor.submit(producerTask);
+
+        Runtime.getRuntime().addShutdownHook(
+                new Thread(
+                        new Runnable() {
+                            public void run() {
+                                stopExample(executor);
+                                LOG.info("Example finished");
+                            }
+                        }));
     }
 
     private Runnable getConsumerTask() {
@@ -166,8 +166,112 @@ DatabusProducer recieves the following configuration:
 | `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
 that will be used for each batch. |
 
-After that the consumer suscribes to a topic in the folling line:
+After that the consumer suscribes to a topic in the following line:
 
 ```java
     this.consumer.subscribe(Collections.singletonList(consumerTopic));
+```
+
+After the `BasicConsumerProducerExample()` constructor is executed, the 
+`startExample()`. This method calls two internal methods for producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
+
+Here in detail both methods will be explained:
+
+### `getConsumerTask()`
+
+```java
+private Runnable getConsumerTask() {
+        return () -> {
+            try {
+                LOG.info("Consumer started");
+                while (!closed.get()) {
+
+                    // Polling the databus
+                    final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
+
+                    // Iterate records
+                    for (ConsumerRecord<byte[]> record : records) {
+
+                        // Get headers as String
+                        final StringBuilder headers = new StringBuilder().append("[");
+                        record.getHeaders().getAll().forEach((k, v) -> headers.append("[" + k + ":" + v + "]"));
+                        headers.append("]");
+
+                        LOG.info("[CONSUMER <- KAFKA][MSG RCEIVED] ID " + record.getKey() +
+                                " TOPIC:" + record.getComposedTopic() +
+                                " KEY:" + record.getKey() +
+                                " PARTITION:" + record.getPartition() +
+                                " OFFSET:" + record.getOffset() +
+                                " TIMESTAMP:" + record.getTimestamp() +
+                                " HEADERS:" + headers +
+                                " PAYLOAD:" + new String(record.getMessagePayload().getPayload()));
+                    }
+                    //consumer.commitSync();
+                    consumer.commitAsync();
+                }
+            } catch (Exception e) {
+                LOG.error(e.getMessage());
+            } finally {
+                consumer.unsubscribe();
+                consumer.close();
+                LOG.info("Consumer closed");
+            }
+        };
+    }
+```
+
+Consumer runs until sample is stopped or an exception is triggered. When this happend the while loop breaks. Until that, the consumer polls the produced records.
+
+```java
+    final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
+```
+
+The `CONSUMER_TIME_CADENCE_MS` is the time, in milliseconds, spent waiting in poll if data is not available.
+
+When the poll finish the consumer logs the data of the recieved messages and calls the commit method.
+
+```java
+    consumer.commitAsync();
+```
+
+`commitAsync()`, commits the last offset and carry on.
+
+When the sample stops, unsuscribe and close method of the consumer are called. These methods do the following: 
+- Unsubscribe from topics currently subscribed.
+- Close the consumer. This will close the network connections and sockets.
+
+```java
+consumer.unsubscribe();
+consumer.close();
+```
+
+### `getProducerTask()`
+
+```java
+private Runnable getProducerTask() {
+        return () -> {
+            LOG.info("Producer started");
+            while (!closed.get()) {
+
+                // Prepare a record
+                final String message = "Hello World at:" + LocalDateTime.now();
+
+                // user should provide the encoding
+                final byte[] payload = message.getBytes(Charset.defaultCharset());
+                final ProducerRecord<byte[]> producerRecord = getProducerRecord(producerTopic, payload);
+
+                // Send the record
+                producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
+                LOG.info("[PPODUCER -> KAFKA][SENDING MSG] ID " + producerRecord.getRoutingData().getShardingKey() +
+                        " TOPIC:" + TopicNameBuilder.getTopicName(producerTopic, null) +
+                        " PAYLOAD:" + message);
+
+                justWait(PRODUCER_TIME_CADENCE_MS);
+            }
+            producer.flush();
+            producer.close();
+            LOG.info("Producer closed");
+
+        };
+    }
 ```
