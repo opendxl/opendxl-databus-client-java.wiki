@@ -179,7 +179,7 @@ DatabusProducer recieves the following configuration:
 | `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
 that will be used for each batch. |
 
-After that the consumer suscribes to a topic in the following line:
+After this, the consumer suscribes to a topic in the following line:
 
 ```java
     this.consumer.subscribe(Collections.singletonList(consumerTopic));
