@@ -1,8 +1,6 @@
-## Producer Metrics Example
+## Producer Consumer Example
 
-This sample demonstrates how to get producer metrics from the DXL Databus client by using a producer in a running Kafka cluster. The type of metrics that can be obtained are the following: 
-    - Producer metrics associated to a clientId.
-    - Producer metrics associated to a clientId and a topic.
+This sample demonstrates how to produce and consume messages from the DXL Databus client by using a DatabusProducer and DatabusConsumer in a running Kafka cluster. 
 
 Code highlights are shown below:
 
@@ -11,190 +9,321 @@ Code highlights are shown below:
 ```java
     public static void main(String[] args) throws InterruptedException {
         LOG.info("Ctrl-C to finish");
-        new ProducerMetricsExample().startExample();
+        new BasicConsumerProducerExample().startExample();
     }
 
-    public ProducerMetricsExample() {
+    public BasicConsumerProducerExample() {
         // Start Kafka cluster
         ClusterHelper
                 .getInstance()
-                .addBroker(BROKER_PORT)
-                .zookeeperPort(ZOOKEEPER_PORT)
+                .addBroker(9092)
+                .zookeeperPort(2181)
                 .start();
 
         // Prepare a Producer
         this.producer = getProducer();
 
+        // Prepare a Consumer
+        this.consumer = getConsumer();
+
+        // Subscribe to topic
+        this.consumer.subscribe(Collections.singletonList(consumerTopic));
+        //this.consumer.subscribe(Arrays.asList("topic1","topic2"));
+
         this.executor = Executors.newFixedThreadPool(2);
-
-        this.reportMetricsScheduler = Executors.newScheduledThreadPool(1);
-
-        decimalFormat = new DecimalFormat(INTEGER_FORMAT_PATTERN);
     }
 
-    // Start the producer metrics example
     public void startExample() throws InterruptedException {
-
+        Runnable consumerTask = getConsumerTask();
         Runnable producerTask = getProducerTask();
 
+        executor.submit(consumerTask);
         executor.submit(producerTask);
-        reportMetricsScheduler.scheduleAtFixedRate(reportMetrics(),
-                REPORT_METRICS_INITIAL_DELAY,
-                REPORT_METRICS_PERIOD,
-                TimeUnit.MILLISECONDS);
 
         Runtime.getRuntime().addShutdownHook(
                 new Thread(
-                        () -> {
-                            stopExample(executor);
-                            LOG.info("Example finished");
+                        new Runnable() {
+                            public void run() {
+                                stopExample(executor);
+                                LOG.info("Example finished");
+                            }
                         }));
-
     }
 
-    // Instance a thread to get Kafka metrics
-    private Runnable reportMetrics() {
+    private Runnable getConsumerTask() {
         return () -> {
             try {
-                LOG.info("**************************************************************************************");
-                getProducerByClientIdMetrics();
-                getProducerByClientIdAndTopicMetrics();
+                LOG.info("Consumer started");
+                while (!closed.get()) {
+
+                    // Polling the databus
+                    final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
+
+                    // Iterate records
+                    for (ConsumerRecord<byte[]> record : records) {
+
+                        // Get headers as String
+                        final StringBuilder headers = new StringBuilder().append("[");
+                        record.getHeaders().getAll().forEach((k, v) -> headers.append("[" + k + ":" + v + "]"));
+                        headers.append("]");
+
+                        LOG.info("[CONSUMER <- KAFKA][MSG RCEIVED] ID " + record.getKey() +
+                                " TOPIC:" + record.getComposedTopic() +
+                                " KEY:" + record.getKey() +
+                                " PARTITION:" + record.getPartition() +
+                                " OFFSET:" + record.getOffset() +
+                                " TIMESTAMP:" + record.getTimestamp() +
+                                " HEADERS:" + headers +
+                                " PAYLOAD:" + new String(record.getMessagePayload().getPayload()));
+                    }
+                    //consumer.commitSync();
+                    consumer.commitAsync();
+                }
             } catch (Exception e) {
-                e.printStackTrace();
+                LOG.error(e.getMessage());
+            } finally {
+                consumer.unsubscribe();
+                consumer.close();
+                LOG.info("Consumer closed");
             }
         };
     }
 
-    // Gets the metrics related to the clientId
-    private void getProducerByClientIdMetrics(){
-        // Producer per clientId Metrics
-        String clientId = (String) producer.getConfiguration().get(ProducerConfig.CLIENT_ID_CONFIG);
-        ProducerMetric recordBatchSizeAvgMetric = producer.recordBatchSizeAvgMetric();
-        ProducerMetric recordBatchSizeMaxMetric = producer.recordBatchSizeMaxMetric();
-        ProducerMetric recordSizeMaxMetric = producer.recordSizeMaxMetric();
-        ProducerMetric recordSizeAvgMetric = producer.recordSizeAvgMetric();
-        ProducerMetric recordSendRateMetric = producer.recordSendRateMetric();
-        ProducerMetric recordSendTotalMetric = producer.recordSendTotalMetric();
+    private Runnable getProducerTask() {
+        return () -> {
+            LOG.info("Producer started");
+            while (!closed.get()) {
 
-        LOG.info("");
-        LOG.info("PRODUCER METRICS PER CLIENT ID");
-        LOG.info("");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " TOTAL RECORDS: "
-                + recordSendTotalMetric.getValue() + " rec");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " MAX BYTES BATCH SIZE: "
-                + recordBatchSizeMaxMetric.getValue() + " bytes");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " MAX RECORDS SIZE: "
-                + decimalFormat.format(recordSizeMaxMetric.getValue()) + " rec");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " AVG RECORDS PER SEC: "
-                + decimalFormat.format(recordSendRateMetric.getValue()) + " rec/sec");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " AVG BYTES BATCH SIZE PER SEC: "
-                + decimalFormat.format(recordBatchSizeAvgMetric.getValue()) + " bytes/sec");
-        LOG.info("PRODUCER METRICS PER CLIENT ID " + clientId + " AVG RECORDS SIZE PER SEC: "
-                + decimalFormat.format(recordSizeAvgMetric.getValue()) + " bytes/rec");
+                // Prepare a record
+                final String message = "Hello World at:" + LocalDateTime.now();
+
+                // user should provide the encoding
+                final byte[] payload = message.getBytes(Charset.defaultCharset());
+                final ProducerRecord<byte[]> producerRecord = getProducerRecord(producerTopic, payload);
+
+                // Send the record
+                producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
+                LOG.info("[PPODUCER -> KAFKA][SENDING MSG] ID " + producerRecord.getRoutingData().getShardingKey() +
+                        " TOPIC:" + TopicNameBuilder.getTopicName(producerTopic, null) +
+                        " PAYLOAD:" + message);
+
+                justWait(PRODUCER_TIME_CADENCE_MS);
+            }
+            producer.flush();
+            producer.close();
+            LOG.info("Producer closed");
+
+        };
     }
 
-    // Gets the metrics related to the clientId for a given topic
-    private void getProducerByClientIdAndTopicMetrics(){
-        // Producer per topics and clientId Metrics
-        ProducerMetric recordsTotalMetric =
-                producer.recordSendTotalPerTopicMetric(producerTopic);
-        ProducerMetric bytesTotalMetric =
-                producer.recordByteTotalPerTopicMetric(producerTopic);
-        ProducerMetric recordsPerSecMetric =
-                producer.recordSendRatePerTopicMetric(producerTopic);
-        ProducerMetric bytesPerSecondAvgMetric =
-                producer.recordByteRatePerTopicMetric(producerTopic);
-
-        LOG.info("");
-        LOG.info("PRODUCER METRICS PER TOPIC");
-        LOG.info("");
-        LOG.info("PRODUCER METRICS TOPIC " + producerTopic + " TOTAL RECORDS: "
-                + recordsTotalMetric.getValue() + " rec");
-        LOG.info("PRODUCER METRICS TOPIC " + producerTopic + " TOTAL BYTES: "
-                + bytesTotalMetric.getValue() + " bytes");
-        LOG.info("PRODUCER METRICS TOPIC " + producerTopic + " AVG RECORDS PER SEC: "
-                + decimalFormat.format(recordsPerSecMetric.getValue()) + " rec/sec");
-        LOG.info("PRODUCER METRICS TOPIC " + producerTopic + " AVG BYTES PER SEC: "
-                + bytesPerSecondAvgMetric.getValue() + " bytes/sec");
-        LOG.info("");
+    synchronized private void stopExample(final ExecutorService executor) {
+        try {
+            closed.set(true);
+            consumer.wakeup();
+            ClusterHelper.getInstance().stop();
+            executor.shutdown();
+            executor.awaitTermination(5, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+        } finally {
+            executor.shutdownNow();
+        }
     }
 
 ```
 
-The first step is instance the Kafka cluster to run the example.
+The first step is create the instance of the Kafka cluster to run the example.
 The constructor method `ProducerMetricsExample()` is in charge to do that.
-After that, the `startExample()` method starts running the producer to send messages calling the method `getProducerTask()` and start the metrics collecting thread. 
+This method also creates a DatabusConsumer instance calling to `getConsumer()`  method. For producer is the same approach, calling to `getProducer()` method, to create an instance of DatabusProducer.
 
-The metrics thread has two parameters which is needed to be configured:
- -The metrics sampling period before to get metrics, setted with `REPORT_METRICS_INITIAL_DELAY` value, which is time before start collecting metrics. 
-- The the period of time to get the metrics from Kafka, setted with `REPORT_METRICS_PERIOD`. 
 
-After the producer and the metrics thread starts, the sample shows the 
-metrics with values.
+```java
+    public Consumer<byte[]> getConsumer() {
+        final Properties consumerProps = new Properties();
+        consumerProps.put(ConsumerConfiguration.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
+        consumerProps.put(ConsumerConfiguration.GROUP_ID_CONFIG, "consumer-group-1");
+        consumerProps.put(ConsumerConfiguration.ENABLE_AUTO_COMMIT_CONFIG, "true");
+        consumerProps.put(ConsumerConfiguration.SESSION_TIMEOUT_MS_CONFIG, "30000");
+        consumerProps.put(ConsumerConfiguration.CLIENT_ID_CONFIG, "consumer-id-sample");
+        return new DatabusConsumer<>(consumerProps, new ByteArrayDeserializer());
+    }
 
-The `reportMetrics()` method is responsible to get the producer metrics from the Kakfka cluster. `reportMetrics()` calls `getProducerByClientIdMetrics()`
-to get the producer metrics for an associated clientId and also calls `getProducerByClientIdAndTopicMetrics()` to get the producer metrics for an associated clientId with an specific topic.
+    public Producer<byte[]> getProducer() {
+        final Map config = new HashMap<String, Object>();
+        config.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
+        config.put(ProducerConfig.CLIENT_ID_CONFIG, "producer-id-sample");
+        config.put(ProducerConfig.LINGER_MS_CONFIG, "100");
+        config.put(ProducerConfig.BATCH_SIZE_CONFIG, "150000");
+        return new DatabusProducer<>(config, new ByteArraySerializer());
+    }
+```
 
-The producer metrics associated to a clientId obtained are the following:
+DatabusConsumer and DatabusProducer are created with configurarion maps setted as parameters.
 
-| Metric Name | Description                            |
+DatabusConsumer recieves the following configuration:
+
+| Config Parameter Name | Description                            |
 | ------------------- | -------------------------------------- |
-| record-send-total             | The total number of records sent. |
-| record-send-rate             | The average number of records sent per second. |
-| record-size-avg             | The average record size. |
-| record-size-max             | The maximum record size. |
-| record-error-total             | The total number of record sends that resulted in errors.  |
-| record-error-rate             | The average per-second number of record sends that resulted in errors.  |
-| batch-size-max             | The max number of bytes sent per partition per-request.  |
-| batch-size-avg             | The average number of bytes sent per partition per-request.  |
+| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
+| `GROUP_ID_CONFIG`            | The consumer group associated. |
+| `ENABLE_AUTO_COMMIT_CONFIG`             | If autocommit be enable or no. |
+| `SESSION_TIMEOUT_MS_CONFIG`             | The hearbeat interval in ms to check if the Kakfa broker is alive. |
+| `CLIENT_ID_CONFIG`             | The related clientId. |
 
-The producer metrics associated to a clientId and a topicId are:
+DatabusProducer recieves the following configuration:
 
-| Metric Name | Description                            |
+| Config Parameter Name | Description                            |
 | ------------------- | -------------------------------------- |
-| record-send-total             | The total number of records sent for a topic.    |
-| record-send-rate              | The average number of records sent per second for a topic.  |
-| record-error-total             | The total number of record sends that resulted in errors for a topic.  |
-| record-error-rate             | The average per-second number of record sends that resulted in errors for a topic.  |
-| byte-total             | The total number of bytes sent for a topic.  |
-| byte-rate             | The average number of bytes sent per second for a topic.  |
+| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
+| `CLIENT_ID_CONFIG`            | The related clientId. |
+| `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch. |
+| `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
+that will be used for each batch. |
 
-Futher information about Kafka monitoring and metrics can be found [here](https://kafka.apache.org/documentation/#monitoring).
+After that the consumer suscribes to a topic in the following line:
 
-
-### Run the sample
-#### Prerequisites
-* Java Development Kit 8 (JDK 8) or later. 
-
-#### Running
-To run this sample execute the runsample script as follows:
-```
-$ ./runsample sample.ProducerMetricsExample
+```java
+    this.consumer.subscribe(Collections.singletonList(consumerTopic));
 ```
 
-The output shows:
+Then the `BasicConsumerProducerExample()` constructor is executed, the 
+`startExample()` method is called. This method calls two internal methods for the producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
 
+Here in detail both methods will be explained:
+
+### `getConsumerTask()`
+
+```java
+private Runnable getConsumerTask() {
+        return () -> {
+            try {
+                LOG.info("Consumer started");
+                while (!closed.get()) {
+
+                    // Polling the databus
+                    final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
+
+                    // Iterate records
+                    for (ConsumerRecord<byte[]> record : records) {
+
+                        // Get headers as String
+                        final StringBuilder headers = new StringBuilder().append("[");
+                        record.getHeaders().getAll().forEach((k, v) -> headers.append("[" + k + ":" + v + "]"));
+                        headers.append("]");
+
+                        LOG.info("[CONSUMER <- KAFKA][MSG RCEIVED] ID " + record.getKey() +
+                                " TOPIC:" + record.getComposedTopic() +
+                                " KEY:" + record.getKey() +
+                                " PARTITION:" + record.getPartition() +
+                                " OFFSET:" + record.getOffset() +
+                                " TIMESTAMP:" + record.getTimestamp() +
+                                " HEADERS:" + headers +
+                                " PAYLOAD:" + new String(record.getMessagePayload().getPayload()));
+                    }
+                    //consumer.commitSync();
+                    consumer.commitAsync();
+                }
+            } catch (Exception e) {
+                LOG.error(e.getMessage());
+            } finally {
+                consumer.unsubscribe();
+                consumer.close();
+                LOG.info("Consumer closed");
+            }
+        };
+    }
 ```
-Zookeeper node started: localhost:2182
-Kafka broker started: localhost:9092
-Producer started
-**************************************************************************************
 
-PRODUCER METRICS PER CLIENT ID
+Consumer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the consumer polls the produced records.
 
-PRODUCER METRICS PER CLIENT ID producer-id-sample TOTAL RECORDS: 5090324.0 rec
-PRODUCER METRICS PER CLIENT ID producer-id-sample MAX BYTES BATCH SIZE: 149975.0 bytes
-PRODUCER METRICS PER CLIENT ID producer-id-sample MAX RECORDS SIZE: 143 rec
-PRODUCER METRICS PER CLIENT ID producer-id-sample AVG RECORDS PER SEC: 128.524 rec/sec
-PRODUCER METRICS PER CLIENT ID producer-id-sample AVG BYTES BATCH SIZE PER SEC: 88.554 bytes/sec
-PRODUCER METRICS PER CLIENT ID producer-id-sample AVG RECORDS SIZE PER SEC: 143 bytes/rec
-
-PRODUCER METRICS PER TOPIC
-
-PRODUCER METRICS TOPIC topic1 TOTAL RECORDS: 5090324.0 rec
-PRODUCER METRICS TOPIC topic1 TOTAL BYTES: 3.41020172E8 bytes
-PRODUCER METRICS TOPIC topic1 AVG RECORDS PER SEC: 128.521 rec/sec
-PRODUCER METRICS TOPIC topic1 AVG BYTES PER SEC: 8610098.517938748 bytes/sec
-
-**************************************************************************************
+```java
+    final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
 ```
+
+The `CONSUMER_TIME_CADENCE_MS` is the time, in milliseconds, spent waiting in poll if data is not available.
+
+When the poll finish the consumer logs the data of the recieved messages and calls the commit method.
+
+```java
+    consumer.commitAsync();
+```
+
+`commitAsync()`, commits the last offset and carry on.
+
+When the sample stops, unsuscribe and close method of the consumer are called. These methods do the following: 
+- Unsubscribe from topics currently subscribed.
+- Close the consumer. This will close the network connections and sockets.
+
+```java
+    consumer.unsubscribe();
+    consumer.close();
+```
+
+### `getProducerTask()`
+
+```java
+private Runnable getProducerTask() {
+        return () -> {
+            LOG.info("Producer started");
+            while (!closed.get()) {
+
+                // Prepare a record
+                final String message = "Hello World at:" + LocalDateTime.now();
+
+                // user should provide the encoding
+                final byte[] payload = message.getBytes(Charset.defaultCharset());
+                final ProducerRecord<byte[]> producerRecord = getProducerRecord(producerTopic, payload);
+
+                // Send the record
+                producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
+                LOG.info("[PPODUCER -> KAFKA][SENDING MSG] ID " + producerRecord.getRoutingData().getShardingKey() +
+                        " TOPIC:" + TopicNameBuilder.getTopicName(producerTopic, null) +
+                        " PAYLOAD:" + message);
+
+                justWait(PRODUCER_TIME_CADENCE_MS);
+            }
+            producer.flush();
+            producer.close();
+            LOG.info("Producer closed");
+
+        };
+    }
+```
+
+Producer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the producer sends the produced records.
+
+First the producer creates message and make it into an array of byte.
+After this, a producer record is created calling to `getProducerRecord` method.
+
+```java
+    public ProducerRecord<byte[]> getProducerRecord(final String topic, final byte[] payload) {
+        String key = String.valueOf(System.currentTimeMillis());
+        RoutingData routingData = new RoutingData(topic, key, null);
+        Headers headers = null;
+        MessagePayload<byte[]> messagePayload = new MessagePayload<>(payload);
+        return new ProducerRecord<>(routingData, headers, messagePayload);
+    }
+```
+In this method the a `ProducerRecord` instance is created, adding to his constructor a `RoutingData` object withc topic and key, a `Headers` object and a `MessagePayload object` with the message content.
+
+Now, at this point the next step is send the message. To to that the producer calls the send method.
+
+```java
+    producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
+```
+
+This method sends a producer record and associate for each send executio a callback. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of
+ecords waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
+Fully non-blocking usage can make use of the callback parameter to provide a callback that will be invoked when the request is complete.
+
+After send method executes the `justWait()` method is called to wait and produce a new record. `PRODUCER_TIME_CADENCE_MS` is the time in ms that the producer waits to send a new message.
+
+Finally when sample stops flush and close method are called.
+
+```java
+    producer.flush();
+    producer.close();
+```
+
+Flush method method makes all buffered records immediately available to send and blocks on the completion of the requests associated with these records. Flush gives a convenient way to ensure all previously sent messages have actually completed.
+
+Close method closes producer and frees resources such as connections, threads, and buffers associated with the producer.
