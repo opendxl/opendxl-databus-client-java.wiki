@@ -116,11 +116,24 @@ Code highlights are shown below:
         };
     }
 
+    synchronized private void stopExample(final ExecutorService executor) {
+        try {
+            closed.set(true);
+            consumer.wakeup();
+            ClusterHelper.getInstance().stop();
+            executor.shutdown();
+            executor.awaitTermination(5, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
 ```
 
-The first step is instance the Kafka cluster to run the example.
+The first step is create the instance of the Kafka cluster to run the example.
 The constructor method `ProducerMetricsExample()` is in charge to do that.
-This also method creates a DatabusConsumer instance to  calling `getConsumer()`  method. For producer is the same approach, calling the method `getProducer()` to create an instance of DatabusProducer.
+This method also creates a DatabusConsumer instance calling to `getConsumer()`  method. For producer is the same approach, calling to `getProducer()` method, to create an instance of DatabusProducer.
 
 
 ```java
@@ -144,7 +157,7 @@ This also method creates a DatabusConsumer instance to  calling `getConsumer()` 
     }
 ```
 
-DatabusConsumer and DatabusProducer are created with configurarion maps given as parameters.
+DatabusConsumer and DatabusProducer are created with configurarion maps setted as parameters.
 
 DatabusConsumer recieves the following configuration:
 
@@ -166,13 +179,13 @@ DatabusProducer recieves the following configuration:
 | `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
 that will be used for each batch. |
 
-After that the consumer suscribes to a topic in the following line:
+After this, the consumer suscribes to a topic in the following line:
 
 ```java
     this.consumer.subscribe(Collections.singletonList(consumerTopic));
 ```
 
-After the `BasicConsumerProducerExample()` constructor is executed, the 
+Then the `BasicConsumerProducerExample()` constructor is executed, the 
 `startExample()` method is called. This method calls two internal methods for the producer and consumer: `getConsumerTask()` and `getProducerTask()`. Both methods execute threads, in order to produce and consume messages respectively.
 
 Here in detail both methods will be explained:
@@ -220,7 +233,7 @@ private Runnable getConsumerTask() {
     }
 ```
 
-Consumer thread runs until sample is stopped or an exception is triggered. When this happen the while loop breaks. Until that, the consumer polls the produced records.
+Consumer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the consumer polls the produced records.
 
 ```java
     final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
@@ -241,8 +254,8 @@ When the sample stops, unsuscribe and close method of the consumer are called. T
 - Close the consumer. This will close the network connections and sockets.
 
 ```java
-consumer.unsubscribe();
-consumer.close();
+    consumer.unsubscribe();
+    consumer.close();
 ```
 
 ### `getProducerTask()`
@@ -275,3 +288,42 @@ private Runnable getProducerTask() {
         };
     }
 ```
+
+Producer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the producer sends the produced records.
+
+First the producer creates message and make it into an array of byte.
+After this, a producer record is created calling to `getProducerRecord` method.
+
+```java
+    public ProducerRecord<byte[]> getProducerRecord(final String topic, final byte[] payload) {
+        String key = String.valueOf(System.currentTimeMillis());
+        RoutingData routingData = new RoutingData(topic, key, null);
+        Headers headers = null;
+        MessagePayload<byte[]> messagePayload = new MessagePayload<>(payload);
+        return new ProducerRecord<>(routingData, headers, messagePayload);
+    }
+```
+In this method the a `ProducerRecord` instance is created, adding to his constructor a `RoutingData` object withc topic and key, a `Headers` object and a `MessagePayload object` with the message content.
+
+Now, at this point the next step is send the message. To to that the producer calls the send method.
+
+```java
+    producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
+```
+
+This method sends a producer record and associate for each send executio a callback. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of
+ecords waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
+Fully non-blocking usage can make use of the callback parameter to provide a callback that will be invoked when the request is complete.
+
+After send method executes the `justWait()` method is called to wait and produce a new record. `PRODUCER_TIME_CADENCE_MS` is the time in ms that the producer waits to send a new message.
+
+Finally when sample stops flush and close method are called.
+
+```java
+    producer.flush();
+    producer.close();
+```
+
+Flush method method makes all buffered records immediately available to send and blocks on the completion of the requests associated with these records. Flush gives a convenient way to ensure all previously sent messages have actually completed.
+
+Close method closes producer and frees resources such as connections, threads, and buffers associated with the producer.
