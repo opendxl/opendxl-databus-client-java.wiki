@@ -47,10 +47,10 @@ $ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar --operation <OPERATION_A
 | `--consume`             | consume a message from a Kafka topic.  |
 
 The invocation of CLI operations to get records is: `produce` -> `consume` . 
-Always first is needed to produce message to a topic and then start consuming them.
+First of all, a message is needed to be produced to a topic and then start consuming it.
 
 #### produce
-It is an operation which produces a message to an specific broker with an associated topic. Optional arguments can be added to attach partition, sharding key, tenant group and header. 
+It is an operation which produces a message to a specific broker with an associated topic. Optional arguments can be added to attach partition, sharding key, tenant group and headers. 
 
 |Mandatory Arguments for produce | Description|
 |------------ | ------------- |
@@ -60,7 +60,7 @@ It is an operation which produces a message to an specific broker with an associ
 
 |Optional Arguments for produce | Description | Default value |
 |------------ | ----- | ------- |
-|`--parition` | The partition number, valid number for partition are >= 0.| Blank, which assignes any kafka valid partition created.|
+|`--parition` | The partition number, valid numbers for partition are >= 0.| Blank, which assignes any kafka valid partition created.|
 |`--sharding-key` | The key associated to the message. | Blank with empty string|
 |`--tenant-group` | The associated tenant group. | Blank with empty string|
 |`--headers` | The associated producer headers. | Blank with empty string|
