@@ -1,8 +1,9 @@
 ## Producer Metrics Example
 
 This sample demonstrates how to get producer metrics from the DXL Databus client by using a producer in a running Kafka cluster. The type of metrics that can be obtained are the following: 
-    - Producer metrics associated to a clientId.
-    - Producer metrics associated to a clientId and a topic.
+
+* Producer metrics associated to a clientId.
+* Producer metrics associated to a clientId and a topic.
 
 Code highlights are shown below:
 
