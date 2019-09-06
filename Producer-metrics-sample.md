@@ -122,19 +122,18 @@ Code highlights are shown below:
 
 ```
 
-The first step is instance the Kafka cluster to run the example.
-The constructor method `ProducerMetricsExample()` is in charge to do that.
+The first step is to instance the Kafka cluster to run the example.
+The constructor method `ProducerMetricsExample()` is in charge of doing that.
 After this, the `startExample()` method starts running the producer to send messages calling the method `getProducerTask()` and start the metrics collecting thread. 
 
-The metrics thread has two parameters which is needed to be configured:
+The metrics thread has two parameters which are needed to be configured:
  -The metrics sampling period before to get metrics, setted with `REPORT_METRICS_INITIAL_DELAY` value, which is time before start collecting metrics. 
 - The the period of time to get the metrics from Kafka, setted with `REPORT_METRICS_PERIOD`. 
 
 After the producer and the metrics thread starts, the sample shows the 
 metrics with values.
 
-The `reportMetrics()` method is responsible to get the producer metrics from the Kakfka cluster. `reportMetrics()` calls `getProducerByClientIdMetrics()`
-to get the producer metrics for an associated clientId and also calls `getProducerByClientIdAndTopicMetrics()` to get the producer metrics for an associated clientId with an specific topic.
+The `reportMetrics()` method is responsible to get the producer metrics from the Kakfka cluster. `reportMetrics()` calls `getProducerByClientIdMetrics()` to get the producer metrics for an associated clientId and also calls `getProducerByClientIdAndTopicMetrics()` to get the producer metrics for an associated clientId with an specific topic.
 
 The producer metrics associated to a clientId obtained are the following:
 
@@ -155,12 +154,12 @@ The producer metrics associated to a clientId and a topicId are:
 | ------------------- | -------------------------------------- |
 | record-send-total             | The total number of records sent for a topic.    |
 | record-send-rate              | The average number of records sent per second for a topic.  |
-| record-error-total             | The total number of record sends that resulted in errors for a topic.  |
-| record-error-rate             | The average per-second number of record sends that resulted in errors for a topic.  |
+| record-error-total             | The total number of record sent that resulted in errors for a topic.  |
+| record-error-rate             | The average per-second number of record sent that resulted in errors for a topic.  |
 | byte-total             | The total number of bytes sent for a topic.  |
 | byte-rate             | The average number of bytes sent per second for a topic.  |
 
-Futher information about Kafka monitoring and metrics can be found [here](https://kafka.apache.org/documentation/#monitoring).
+Further information about Kafka monitoring and metrics can be found [here](https://kafka.apache.org/documentation/#monitoring).
 
 
 ### Run the sample
