@@ -131,9 +131,9 @@ Code highlights are shown below:
 
 ```
 
-The first step is create the instance of the Kafka cluster to run the example.
-The constructor method `ProducerMetricsExample()` is in charge to do that.
-This method also creates a DatabusConsumer instance calling to `getConsumer()`  method. For producer is the same approach, calling to `getProducer()` method, to create an instance of DatabusProducer.
+The first step is to create the instance of the Kafka cluster to run the example.
+The constructor method `ProducerMetricsExample()` is in charge of doing that.
+This method also creates a DatabusConsumer instance calling to `getConsumer()` method. For producer is the same approach, calling to `getProducer()` method, to create an instance of DatabusProducer.
 
 
 ```java
@@ -165,7 +165,7 @@ DatabusConsumer recieves the following configuration:
 | ------------------- | -------------------------------------- |
 | `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
 | `GROUP_ID_CONFIG`            | The consumer group associated. |
-| `ENABLE_AUTO_COMMIT_CONFIG`             | If autocommit be enable or no. |
+| `ENABLE_AUTO_COMMIT_CONFIG`             | If autocommit be enabled or not. |
 | `SESSION_TIMEOUT_MS_CONFIG`             | The hearbeat interval in ms to check if the Kakfa broker is alive. |
 | `CLIENT_ID_CONFIG`             | The related clientId. |
 
@@ -233,15 +233,15 @@ private Runnable getConsumerTask() {
     }
 ```
 
-Consumer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the consumer polls the produced records.
+Consumer thread runs until sample stops or an exception is triggered. When this happens the while loop breaks. Until that, the consumer polls the produced records.
 
 ```java
     final ConsumerRecords<byte[]> records = consumer.poll(CONSUMER_TIME_CADENCE_MS);
 ```
 
-The `CONSUMER_TIME_CADENCE_MS` is the time, in milliseconds, spent waiting in poll if data is not available.
+The `CONSUMER_TIME_CADENCE_MS` is the time, in ms, spent waiting in poll if data is not available.
 
-When the poll finish the consumer logs the data of the recieved messages and calls the commit method.
+When the poll finished the consumer logs the data of the recieved messages and calls the commit method.
 
 ```java
     consumer.commitAsync();
@@ -289,10 +289,10 @@ private Runnable getProducerTask() {
     }
 ```
 
-Producer thread runs until sample stops or an exception is triggered. When this happen the while loop breaks. Until that, the producer sends the produced records.
+Producer thread runs until sample stops or an exception is triggered. When this happens the while loop breaks. Until that, the producer sends the produced records.
 
-First the producer creates message and make it into an array of byte.
-After this, a producer record is created calling to `getProducerRecord` method.
+First the producer creates a message and make it into an array of bytes.
+After this, a producer record is created calling to the `getProducerRecord()` method.
 
 ```java
     public ProducerRecord<byte[]> getProducerRecord(final String topic, final byte[] payload) {
@@ -303,16 +303,15 @@ After this, a producer record is created calling to `getProducerRecord` method.
         return new ProducerRecord<>(routingData, headers, messagePayload);
     }
 ```
-In this method the a `ProducerRecord` instance is created, adding to his constructor a `RoutingData` object withc topic and key, a `Headers` object and a `MessagePayload object` with the message content.
+In this method the a `ProducerRecord` instance is created, adding to his constructor a `RoutingData` object with topic and key, `Headers` object and a `MessagePayload` object with the message content.
 
-Now, at this point the next step is send the message. To to that the producer calls the send method.
+Now, at this point the next step is send the message. To do that the producer calls the send method.
 
 ```java
     producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
 ```
 
-This method sends a producer record and associate for each send executio a callback. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of
-ecords waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
+This method sends a producer record and associates a callback for each sended execution. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of records waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
 Fully non-blocking usage can make use of the callback parameter to provide a callback that will be invoked when the request is complete.
 
 After send method executes the `justWait()` method is called to wait and produce a new record. `PRODUCER_TIME_CADENCE_MS` is the time in ms that the producer waits to send a new message.
