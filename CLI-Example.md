@@ -54,13 +54,14 @@ It is an operation which produces a message to a specific broker with an associa
 
 |Mandatory Arguments for produce | Description|
 |------------ | ------------- |
+|`--operation` | The operation name. In this case, always the operation name is `produce`|
 |`--to-topic` | The topic name which will send the message.|
 |`--msg` | The message payload.|
 |`--brokers` | The brokers list comma separated. Host and ports.|
 
 |Optional Arguments for produce | Description | Default value |
 |------------ | ----- | ------- |
-|`--parition` | The partition number, valid numbers for partition are >= 0.| Blank, which assignes any kafka valid partition created.|
+|`--partition` | The partition number, valid numbers for partition are >= 0.| Blank, which assignes any kafka valid partition created.|
 |`--sharding-key` | The key associated to the message. | Blank with empty string|
 |`--tenant-group` | The associated tenant group. | Blank with empty string|
 |`--headers` | The associated producer headers. | Blank with empty string|
