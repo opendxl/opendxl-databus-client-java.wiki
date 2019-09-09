@@ -64,7 +64,7 @@ It is an operation which produces a message to a specific broker with an associa
 |`--sharding-key` | The key associated to the message. | Blank with empty string|
 |`--tenant-group` | The associated tenant group. | Blank with empty string|
 |`--headers` | The associated producer headers. | Blank with empty string|
-|`--config` | The producer configuration. For example:linger.ms=1000,batch.size=100000,compression.type=lz4 | Blank with empty string|
+|`--config` | The producer configuration. For example: linger.ms=1000,batch.size=100000,compression.type=lz4 | Blank with empty string|
 ##### example
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
