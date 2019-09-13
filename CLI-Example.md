@@ -118,7 +118,7 @@ It is an operation which receives messages from specified topics at specified br
 |`--consume-timeout`|Maximum time to wait for receiving the specified<br>`consume-records` number. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed or<br>number of received records reached `consume-records` value.|15000 milliseconds|
 
 ##### example
-This example waits up to \<CONSUME-TIMEOUT\> to receive up to \<CONSUME-RECORDS-NUMBER\> records in total for \<TENANT-GROUP-NAME\> tenant group from \<TOPIC_1\> or \<TOPIC_2\> or \<TOPIC_N\> topics from \<BROKER_1\> or \<BROKER_2\> kafka brokers using \<CONSUMER-GROUP\> consumer group and configuring consumer to enable auto commmit. The response example illustrates that two records are returned.
+This example waits up to \<CONSUME-TIMEOUT\> to receive up to \<CONSUME-RECORDS-NUMBER\> records in total for \<TENANT-GROUP-NAME\> tenant group from \<TOPIC_1\> or \<TOPIC_2\> or \<TOPIC_N\> topics from \<BROKER_1\> or \<BROKER_2\> kafka brokers using \<CONSUMER-GROUP\> consumer group and configuring consumer to enable auto commmit.
 ```
 java -jar opendxldatabusclient-java-sdk-<VERSION>.jar \
 --operation consume \
@@ -130,7 +130,7 @@ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar \
 --cg <CONSUMER-GROUP>
 --config enable.auto.commit=true 
 ```
-
+The response example illustrates that two records are returned.
 ```
 {
   "code": "OK",
