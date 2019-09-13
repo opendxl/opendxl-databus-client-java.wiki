@@ -5,7 +5,7 @@ This sample demonstrates how to get consumer metrics from the DXL Databus client
 * Consumer metrics associated to a clientId.
 * Consumer metrics associated to a clientId and a topic.
 
-The example goal is to show `Consumer` metric values varying across time, so a `Consumer` instance is created and it must continuously consume records from Kafka. In order to provide these records, the example instantiates a `Producer` to keep on producing records to specific topics for the `Consumer` to consume from. The `Producer` instance has only a helper role in this example so it is not covered in detail.
+The example goal is to show `Consumer` metric values varying across time, so a `Consumer` instance is created and it must continuously consume records from Kafka. In order to provide these records, the example instantiates a `Producer` to keep on producing records to specific topics for the `Consumer` to consume from. The `Producer` instance has only a helper role in this example so `Producer` is not covered in detail.
 
 Code highlights are shown below:
 
