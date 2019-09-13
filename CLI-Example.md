@@ -101,3 +101,98 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 
 
 #### consume
+It is an operation which receives messages from specified topics at specified brokers. Optional arguments, like consume-records or consume-timeout, are supported to refine the record list contained in the consumer operation result.
+
+|Mandatory Arguments for consume | Description|
+|------------ | ------------- |
+|`--operation` | The operation name. In this case, always the operation name is `consume`|
+|`--brokers` | The brokers list comma separated. Host and ports.|
+|`--from-topic` | A comma separated string list with the topic names to consume from.|
+
+|Optional Arguments for consume | Description | Default value |
+|------------ | ----- | ------- | 
+|`--tenant-group` | The associated tenant group. | Blank with empty string|
+|`--cg` | The consumer group to be member of.|Blank with empty string|
+|`--config` | The consumer configuration in comma separated property-value pairs.<br>For example: enable.auto.commit=false,<br>request.timeout.ms=61000,session.timeout.ms=60000,<br>auto.offset.reset=earliest,auto.commit.interval.ms=0 | Blank with empty string|
+|`--consume-records`|Maximum number of records to read within the<br>specified `consume-timeout`. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed, or<br>maximum number of records were received.|1 record|
+|`--consume-timeout`|Maximum time to wait for receiving the specified<br>`consume-records` number. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed or<br>number of received records reached `consume-records` value.|15000 milliseconds|
+
+##### example
+This example waits up to \<CONSUME-TIMEOUT\> to receive up to \<CONSUME-RECORDS-NUMBER\> records in total for \<TENANT-GROUP-NAME\> tenant group from \<TOPIC_1\> or \<TOPIC_2\> or \<TOPIC_N\> topics from \<BROKER_1\> or \<BROKER_2\> kafka brokers using \<CONSUMER-GROUP\> consumer group and configuring consumer to enable auto commmit. The response example illustrates that two records are returned.
+```
+java -jar opendxldatabusclient-java-sdk-<VERSION>.jar \
+--operation consume \
+--from-topic <TOPIC_1,TOPIC_2,...,TOPIC_N> \
+--brokers <BROKER_1_IP:BROKER_1_PORT,BROKER_2_PORT:BROKER_2_PORT,...> \
+--consume-timeout <CONSUME-TIMEOUT> \
+--consume-records <CONSUME-RECORDS-NUMBER> \
+--tenant-group <TENANT-GROUP-NAME> \
+--cg <CONSUMER-GROUP>
+--config enable.auto.commit=true 
+```
+
+```
+{
+  "code": "OK",
+  "result": [
+    {
+      "shardingKey": "",
+      "payload": "Hello Databus 002",
+      "composedTopic": <TOPIC_2>-<TENANT_GROUP-NAME>,
+      "topic": <TOPIC_2>,
+      "tenantGroup": <TENANT-GROUP-NAME>,
+      "headers": {},
+      "offset": 0,
+      "partition": 0,
+      "timestamp": 1568303331900
+    },
+    {
+      "shardingKey": "",
+      "payload": "Hello Databus 001",
+      "composedTopic": <TOPIC_1>-<TENANT-GROUP-NAME>,
+      "topic": <TOPIC_1>,
+      "tenantGroup": <TENANT-GROUP-NAME>,
+      "headers": {},
+      "offset": 0,
+      "partition": 0,
+      "timestamp": 1568303355250
+    }
+  ],
+  "options": {
+    "[to-topic]": [],
+    "[brokers]": [
+      <BROKER_1_IP:BROKER_1_PORT,BROKER_2_PORT:BROKER_2_PORT,...>
+    ],
+    "[msg]": [],
+    "[consume-timeout]": [
+      <CONSUME-TIMEOUT>
+    ],
+    "[headers]": [
+      ""
+    ],
+    "[cg]": [],
+    "[sharding-key]": [
+      ""
+    ],
+    "[from-topic]": [
+      <TOPIC_1,TOPIC_2,...,TOPIC_N>
+    ],
+    "[tenant-group]": [
+      <TENANT-GROUP-NAME>
+    ],
+    "[partition]": [
+      ""
+    ],
+    "[consume-records]": [
+      2
+    ],
+    "[operation]": [
+      "consume"
+    ],
+    "[config]": [
+      "enable.auto.commit=true"
+    ]
+  }
+}
+```
+
