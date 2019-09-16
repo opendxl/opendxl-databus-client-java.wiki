@@ -174,7 +174,8 @@ private Runnable getProducerTask() {
 
             // user should provide the encoding
             final byte[] payload = message.getBytes(Charset.defaultCharset());
-            final ProducerRecord<byte[]> producerRecord = getProducerRecord(producerTopic, payload);
+            final ProducerRecord<byte[]> producerRecord = getProducerRecord(producerTopic,
+                                                                            payload);
 
             // Send the record
             producer.send(producerRecord);
