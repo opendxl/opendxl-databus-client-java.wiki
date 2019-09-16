@@ -1,6 +1,6 @@
 ## Consumer Metrics Example
 
-This sample demonstrates how to get consumer metrics from the DXL Databus client by using a consumer in a running Kafka cluster. The type of metrics that can be obtained are the following: 
+This sample demonstrates how to get consumer metrics from the DXL Databus client by using a consumer in a running Kafka cluster. The type of metrics that can be obtained are the following:
 
 * Consumer metrics associated to a clientId.
 * Consumer metrics associated to a clientId and a topic.
@@ -132,24 +132,29 @@ private Runnable reportMetrics() {
             for(Map.Entry<String, ConsumerMetric > topicMetric
                     : recordsPerSecMetric.getTopicMetrics().entrySet()) {
                 LOG.info(" - " + topicMetric.getKey()
-                         + ":" + decimalFormat.format(topicMetric.getValue().getValue()) + "rec/sec");
+                         + ":" + decimalFormat.format(topicMetric.getValue().getValue())
+                         + "rec/sec");
             }
 
             for(Map.Entry<String, ConsumerMetric > topicMetric
                     : bytesPerSecondAvgMetric.getTopicMetrics().entrySet()) {
                 LOG.info(" - " + topicMetric.getKey()
-                         + ":" + decimalFormat.format(topicMetric.getValue().getValue()) + "bytes/sec");
+                         + ":" + decimalFormat.format(topicMetric.getValue().getValue())
+                         + "bytes/sec");
             }
             LOG.info("CONSUMER MAX LAG FOR ANY PARTITION:"
-                     + decimalFormat.format(consumer.recordsLagMaxMetric().getValue()) + "rec");
+                     + decimalFormat.format(consumer.recordsLagMaxMetric().getValue())
+                     + "rec");
 
             Map<TopicPartition, ConsumerMetric> topicPartitionsMetrics =
                     recordsLagPerTopicPartition.getTopicPartitionsMetrics();
 
             for( Map.Entry<TopicPartition, ConsumerMetric> tpMetric
                    : topicPartitionsMetrics.entrySet()) {
-                LOG.info(" - " + tpMetric.getKey().topic() + "-" + tpMetric.getKey().partition()
-                         + " " + decimalFormat.format(tpMetric.getValue().getValue())+ "rec");
+                LOG.info(" - " + tpMetric.getKey().topic()
+                         + "-" + tpMetric.getKey().partition()
+                         + " " + decimalFormat.format(tpMetric.getValue().getValue())
+                         + "rec");
             }
         } catch (Exception e) {
             e.printStackTrace();
