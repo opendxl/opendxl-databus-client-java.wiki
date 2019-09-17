@@ -196,8 +196,8 @@ At second step, `startExample()` method creates a consumer thread by calling `ge
 At third step, `startExample()` method also creates a producer thread by calling `getProducerTask()` and it starts the thread for the `Producer` to send records to the topic where the `Consumer` is subscribed to.
 
 Finally, `startExample()` method starts the metrics collecting thread which will periodically call `reportMetrics()`. The metrics thread has two parameters which are needed to be configured:
-* the waiting period before to get metrics, setted with REPORT_METRICS_INITIAL_DELAY value, which is time before start collecting metrics.
-* the period of time to periodically get the metrics from Kafka, setted with REPORT_METRICS_PERIOD.
+* the waiting period before to get metrics, set with REPORT_METRICS_INITIAL_DELAY value, which is time before start collecting metrics.
+* the period of time to periodically get the metrics from Kafka, set with REPORT_METRICS_PERIOD.
 
 After the consumer, producer and metrics threads have started, the sample shows the consumer metrics with values periodically.
 
@@ -205,14 +205,14 @@ The `reportMetrics()` method is responsible to get the consumer metrics from the
 
 The `Consumer` metrics obtained by the sample are the following:
 
-| Metric Name | Description                            |
-| ----------- | -------------------------------------- |
+| Metric Name            | Description                            |
+| ---------------------- | -------------------------------------- |
 | records-consumed-total | Total number of records consumed per consumer and its topics. |
-| bytes-consumed-total | Total bytes consumed per consumer and its topics. |
-| records-consumed-rate | Average number of records consumed per seconds for each consumer and its topics. |
-| bytes-consumed-rate | Average bytes consumed per second for each consumer and its topics. |
-| records-lag-max | The maximum lag in terms of number of records for any partition. |
-| records-lag | The latest lag of the partition. |
+| bytes-consumed-total   | Total bytes consumed per consumer and its topics. |
+| records-consumed-rate  | Average number of records consumed per seconds for each consumer and its topics. |
+| bytes-consumed-rate    | Average bytes consumed per second for each consumer and its topics. |
+| records-lag-max        | The maximum lag in terms of number of records for any partition. |
+| records-lag            | The latest lag of the partition. |
 
 Further information about Kafka monitoring and metrics can be found [here](https://kafka.apache.org/documentation/#monitoring).
 
