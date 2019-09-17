@@ -1,20 +1,14 @@
-Welcome to OpenDXL Databus Java Client Library
+## Welcome to OpenDXL Databus Java Client Library
 
 ## Overview
 
-The OpenDXL Databus Java client library is used to consume and produce records from/to a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx)
-(DXL) Streaming Service.
+The OpenDXL Databus Java client library is used to consume and produce records from/to a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx) (DXL) Streaming Service.
 
 ## Documentation
 
-The OpenDXL Databus Java client library is used to consume and produce records
-from/to a
-[Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx)
-(DXL) Streaming Service.
+The OpenDXL Databus Java client library is used to consume and produce records from/to a [Data Exchange Layer](http://www.mcafee.com/us/solutions/data-exchange-layer.aspx) (DXL) Streaming Service.
 
-See the
-[OpenDXL Databus Java Client Library Documentation](https://opendxl.github.io/opendxl-databus-client-java/docs/index.html)
-for API documentation and examples.
+See the [OpenDXL Databus Java Client Library Documentation](https://opendxl.github.io/opendxl-databus-client-java/docs/index.html) for API documentation and examples.
 
 ## Installation
 
