@@ -157,29 +157,28 @@ This method also creates a DatabusConsumer instance calling to `getConsumer()` m
     }
 ```
 
-DatabusConsumer and DatabusProducer are created with configurarion maps setted as parameters.
+DatabusConsumer and DatabusProducer are created with configuration maps set as parameters.
 
-DatabusConsumer recieves the following configuration:
+DatabusConsumer receives the following configuration:
 
-| Config Parameter Name | Description                            |
-| ------------------- | -------------------------------------- |
-| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
+| Config Parameter Name        | Description                            |
+| ---------------------------- | -------------------------------------- |
+| `BOOTSTRAP_SERVERS_CONFIG`   | The Kafka broker and port to listen. |
 | `GROUP_ID_CONFIG`            | The consumer group associated. |
-| `ENABLE_AUTO_COMMIT_CONFIG`             | If autocommit be enabled or not. |
-| `SESSION_TIMEOUT_MS_CONFIG`             | The hearbeat interval in ms to check if the Kakfa broker is alive. |
-| `CLIENT_ID_CONFIG`             | The related clientId. |
+| `ENABLE_AUTO_COMMIT_CONFIG`  | If auto-commit will be enabled or not. |
+| `SESSION_TIMEOUT_MS_CONFIG`  | The heartbeat interval in ms to check if the Kakfa broker is alive. |
+| `CLIENT_ID_CONFIG`           | The related clientId. |
 
-DatabusProducer recieves the following configuration:
+DatabusProducer receives the following configuration:
 
-| Config Parameter Name | Description                            |
-| ------------------- | -------------------------------------- |
-| `BOOTSTRAP_SERVERS_CONFIG`            | The Kafka broker and port to listen. |
-| `CLIENT_ID_CONFIG`            | The related clientId. |
-| `LINGER_MS_CONFIG`             | The amount of time in ms to wait for additional messages before sending the current batch. |
-| `BATCH_SIZE_CONFIG`            | the amount of memory in bytes (not messages!)
-that will be used for each batch. |
+| Config Parameter Name       | Description                            |
+| --------------------------- | -------------------------------------- |
+| `BOOTSTRAP_SERVERS_CONFIG`  | The Kafka broker and port to listen. |
+| `CLIENT_ID_CONFIG`          | The related clientId. |
+| `LINGER_MS_CONFIG`          | The amount of time in ms to wait for additional messages before sending the current batch. |
+| `BATCH_SIZE_CONFIG`         | the amount of memory in bytes (not messages!) that will be used for each batch. |
 
-After this, the consumer suscribes to a topic in the following line:
+After this, the consumer subscribes to a topic in the following line:
 
 ```java
     this.consumer.subscribe(Collections.singletonList(consumerTopic));
@@ -241,7 +240,7 @@ Consumer thread runs until sample stops or an exception is triggered. When this 
 
 The `CONSUMER_TIME_CADENCE_MS` is the time, in ms, spent waiting in poll if data is not available.
 
-When the poll finished the consumer logs the data of the recieved messages and calls the commit method.
+When the poll finished the consumer logs the data of the received messages and calls the commit method.
 
 ```java
     consumer.commitAsync();
@@ -249,7 +248,7 @@ When the poll finished the consumer logs the data of the recieved messages and c
 
 `commitAsync()`, commits the last offset and carry on.
 
-When the sample stops, unsuscribe and close method of the consumer are called. These methods do the following: 
+When the sample stops, unsubscribe and close method of the consumer are called. These methods do the following: 
 - Unsubscribe from topics currently subscribed.
 - Close the consumer. This will close the network connections and sockets.
 
@@ -311,7 +310,7 @@ Now, at this point the next step is send the message. To do that the producer ca
     producer.send(producerRecord, new MyCallback(producerRecord.getRoutingData().getShardingKey()));
 ```
 
-This method sends a producer record and associates a callback for each sended execution. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of records waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
+This method sends a producer record and associates a callback for each sent execution. The callback is used because send is asynchronous and this method will return immediately once the record has been stored in the buffer of records waiting to be sent. This allows sending many records in parallel without blocking to wait for the response after each one.
 Fully non-blocking usage can make use of the callback parameter to provide a callback that will be invoked when the request is complete.
 
 After send method executes the `justWait()` method is called to wait and produce a new record. `PRODUCER_TIME_CADENCE_MS` is the time in ms that the producer waits to send a new message.
