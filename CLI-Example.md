@@ -43,8 +43,8 @@ $ java -jar opendxldatabusclient-java-sdk-<VERSION>.jar --operation <OPERATION_A
 #### Operation Arguments
 | Operation Arguments | Description                            |
 | ------------------- | -------------------------------------- |
-| `--produce`             | produce a message to a Kafka topic.    |
-| `--consume`             | consume a message from a Kafka topic.  |
+| `--produce`         | produce a message to a Kafka topic.    |
+| `--consume`         | consume a message from a Kafka topic.  |
 
 The invocation of CLI operations to get records is: `produce` -> `consume` . 
 First of all, a message is needed to be produced to a topic and then start consuming it.
@@ -52,20 +52,22 @@ First of all, a message is needed to be produced to a topic and then start consu
 #### produce
 It is an operation which produces a message to a specific broker with an associated topic. Optional arguments can be added to attach partition, sharding key, tenant group and headers. 
 
-|Mandatory Arguments for produce | Description|
-|------------ | ------------- |
-|`--operation` | The operation name. In this case, always the operation name is `produce`|
-|`--to-topic` | The topic name which will send the message.|
-|`--msg` | The message payload.|
-|`--brokers` | The brokers list comma separated. Host and ports.|
+| Mandatory Arguments<br> for produce | Description                                                              |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| `--operation`                   | The operation name. In this case, always the operation name is `produce` |
+| `--to-topic`                    | The topic name which will send the message.                              |
+| `--msg`                         | The message payload.                                                     |
+| `--brokers`                     | The brokers list comma separated. Host and ports.                        |
 
-|Optional Arguments for produce | Description | Default value |
-|------------ | ----- | ------- |
-|`--partition` | The partition number, valid numbers for partition are >= 0.| Blank, which assignes any kafka valid partition created.|
-|`--sharding-key` | The key associated to the message. | Blank with empty string|
-|`--tenant-group` | The associated tenant group. | Blank with empty string|
-|`--headers` | The associated producer headers. | Blank with empty string|
-|`--config` | The producer configuration. For example: linger.ms=1000,batch.size=100000,compression.type=lz4 | Blank with empty string|
+
+| Optional Arguments<br> for produce | Description | Default value |
+| ------------------ | -------------------------- | --------- |
+| `--partition`      | The partition number, valid numbers for partition are >= 0.| Blank, which assignes any kafka valid partition created. |
+| `--sharding-key`   | The key associated to the message. | Blank with empty string |
+| `--tenant-group`   | The associated tenant group. | Blank with empty string |
+| `--headers`        | The associated producer headers. | Blank with empty string |
+| `--config`         | The producer configuration. For example: linger.ms=1000,batch.size=100000,compression.type=lz4 | Blank with empty string |
+
 ##### example
 ```
 $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
@@ -103,19 +105,19 @@ $ java -jar opendxlstreamingclient-java-sdk-<VERSION>.jar \
 #### consume
 It is an operation which receives messages from specified topics at specified brokers. Optional arguments, like consume-records or consume-timeout, are supported to refine the record list contained in the consumer operation result.
 
-|Mandatory Arguments for consume | Description|
-|------------ | ------------- |
-|`--operation` | The operation name. In this case, always the operation name is `consume`|
-|`--brokers` | The brokers list comma separated. Host and ports.|
-|`--from-topic` | A comma separated string list with the topic names to consume from.|
+| Mandatory Arguments<br> for consume | Description |
+| ------------------- | ------------- |
+| `--operation`       | The operation name. In this case, always the operation name is `consume`|
+| `--brokers`         | The brokers list comma separated. Host and ports. |
+| `--from-topic`      | A comma separated string list with the topic names to consume from. |
 
-|Optional Arguments for consume | Description | Default value |
-|------------ | ----- | ------- | 
-|`--tenant-group` | The associated tenant group. | Blank with empty string|
-|`--cg` | The consumer group to be member of.|Blank with empty string|
-|`--config` | The consumer configuration in comma separated property-value pairs.<br>For example: enable.auto.commit=false,<br>request.timeout.ms=61000,session.timeout.ms=60000,<br>auto.offset.reset=earliest,auto.commit.interval.ms=0 | Blank with empty string|
-|`--consume-records`|Maximum number of records to read within the<br>specified `consume-timeout`. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed, or<br>maximum number of records were received.|1 record|
-|`--consume-timeout`|Maximum time to wait for receiving the specified<br>`consume-records` number. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed or<br>number of received records reached `consume-records` value.|15000 milliseconds|
+| Optional Arguments<br> for consume | Description | Default value |
+| -------------------- | -------------------------- | ------------ |
+| `--tenant-group`     | The associated tenant group. | Blank with empty string |
+| `--cg`               | The consumer group to be member of. |Blank with empty string |
+| `--config`           | The consumer configuration in comma separated property-value pairs.<br>For example: enable.auto.commit=false,<br>request.timeout.ms=61000,session.timeout.ms=60000,<br>auto.offset.reset=earliest,auto.commit.interval.ms=0 | Blank with empty string |
+| `--consume-records`  | Maximum number of records to read within the<br>specified `consume-timeout`. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed, or<br>maximum number of records were received. | 1 record |
+| `--consume-timeout`  | Maximum time to wait for receiving the specified<br>`consume-records` number. CLI polls for new records until<br>whichever condition is first met:<br>timeout has elapsed or<br>number of received records reached `consume-records` value. | 15000 milliseconds |
 
 ##### example
 This example waits up to \<CONSUME-TIMEOUT\> to receive up to \<CONSUME-RECORDS-NUMBER\> records in total for \<TENANT-GROUP-NAME\> tenant group from \<TOPIC_1\> or \<TOPIC_2\> or \<TOPIC_N\> topics from \<BROKER_1\> or \<BROKER_2\> kafka brokers using \<CONSUMER-GROUP\> consumer group and configuring consumer to enable auto commmit.
