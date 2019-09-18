@@ -28,7 +28,6 @@ Code highlights are shown below:
 
         // Subscribe to topic
         this.consumer.subscribe(Collections.singletonList(consumerTopic));
-        //this.consumer.subscribe(Arrays.asList("topic1","topic2"));
 
         this.executor = Executors.newFixedThreadPool(2);
     }
@@ -76,7 +75,6 @@ Code highlights are shown below:
                                 " HEADERS:" + headers +
                                 " PAYLOAD:" + new String(record.getMessagePayload().getPayload()));
                     }
-                    //consumer.commitSync();
                     consumer.commitAsync();
                 }
             } catch (Exception e) {
