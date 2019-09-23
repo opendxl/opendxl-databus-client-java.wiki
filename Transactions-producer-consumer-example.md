@@ -1,4 +1,4 @@
-## Producer Consumer Example
+## Transactions producer consumer example
 
 This sample demonstrates how to produce and consume messages from the DXL Databus client by using a DatabusProducer and DatabusConsumer in a running Kafka cluster with Transactions. 
 
