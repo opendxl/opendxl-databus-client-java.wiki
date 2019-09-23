@@ -19,3 +19,5 @@
   * [Basic producer-consumer example](Basic-producer-consumer-example)
   * [Producer metrics example](Producer-metrics-sample)
   * [Consumer metrics example](Consumer-metrics-sample)
+  * [Producer-Consumer with Transactions example](Transactions-producer-consumer-example)
+
