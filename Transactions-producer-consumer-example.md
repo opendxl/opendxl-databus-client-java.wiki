@@ -202,36 +202,36 @@ Also `getConsumer()` and `getProducer()` methods has custom configurations to en
 
 DatabusConsumer receives the following basic configuration:
 
-| Config Parameter Name        | Description                            |
-| ---------------------------- | -------------------------------------- |
-| `BOOTSTRAP_SERVERS_CONFIG`   | The Kafka broker and port to listen. |
-| `GROUP_ID_CONFIG`            | The consumer group associated. |
-| `ENABLE_AUTO_COMMIT_CONFIG`  | If auto-commit will be enabled or not. |
-| `SESSION_TIMEOUT_MS_CONFIG`  | The heartbeat interval in ms to check if the Kakfa broker is alive. |
-| `CLIENT_ID_CONFIG`           | The related clientId. |
+| Config Parameter Name         | Description                            |
+| ----------------------------- | -------------------------------------- |
+| `BOOTSTRAP_SERVERS_CONFIG`    | The Kafka broker and port to listen. |
+| `GROUP_ID_CONFIG`             | The consumer group associated. |
+| `ENABLE_AUTO_COMMIT_CONFIG`   | If auto-commit will be enabled or not. |
+| `SESSION_TIMEOUT_MS_CONFIG`   | The heartbeat interval in ms to check if the Kafka broker is alive. |
+| `CLIENT_ID_CONFIG`            | The related clientId. |
 
 And this configuration parameter to consume transactions messages:
 
 | Config Parameter Name        | Description                            |
 | ---------------------------- | -------------------------------------- |
-| `ISOLATION_LEVEL_CONFIG`   | Controls how to read messages written transactionally. If set to `read_committed` , `consumer.poll()` will only return transactional messages which have been committed. |
+| `ISOLATION_LEVEL_CONFIG`     | Controls how to read messages written transactionally. If set to `read_committed` , `consumer.poll()` will only return transactional messages which have been committed. |
 
 
 DatabusProducer receives the following basic configuration:
 
-| Config Parameter Name       | Description                            |
-| --------------------------- | -------------------------------------- |
-| `BOOTSTRAP_SERVERS_CONFIG`  | The Kafka broker and port to listen. |
-| `CLIENT_ID_CONFIG`          | The related clientId. |
-| `LINGER_MS_CONFIG`          | The amount of time in ms to wait for additional messages before sending the current batch. |
-| `BATCH_SIZE_CONFIG`         | the amount of memory in bytes (not messages!) that will be used for each batch. |
+| Config Parameter Name        | Description                            |
+| ---------------------------- | -------------------------------------- |
+| `BOOTSTRAP_SERVERS_CONFIG`   | The Kafka broker and port to listen. |
+| `CLIENT_ID_CONFIG`           | The related clientId. |
+| `LINGER_MS_CONFIG`           | The amount of time in ms to wait for additional messages before sending the current batch. |
+| `BATCH_SIZE_CONFIG`          | the amount of memory in bytes (not messages!) that will be used for each batch. |
 
 Then add the configurations parameter to produce transactions messages:
 
-| Config Parameter Name        | Description                            |
-| ---------------------------- | -------------------------------------- |
-| `TRANSACTIONAL_ID_CONFIG`   | This enables reliability semantics which span multiple producer sessions since it allows the client to guarantee that transactions using the same TransactionalId have been completed prior to starting any new transactions.  |
-| `TRANSACTION_TIMEOUT_CONFIG`   | The maximum amount of time in ms that the transaction coordinator will wait for a transaction status update from the producer before proactively aborting the ongoing transaction.π  |
+| Config Parameter Name          | Description                            |
+| ------------------------------ | -------------------------------------- |
+| `TRANSACTIONAL_ID_CONFIG`      | This enables reliability semantics which span multiple producer sessions since it allows the client to guarantee that transactions using the same TransactionalId have been completed prior to starting any new transactions.  |
+| `TRANSACTION_TIMEOUT_CONFIG`   | The maximum amount of time in ms that the transaction coordinator will wait for a transaction status update from the producer before proactively aborting the ongoing transaction.  |
 
 After call `getProducer()` and `getConsumer()` methods, the consumer subscribes to a topic in the following line:
 
