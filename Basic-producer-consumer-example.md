@@ -164,7 +164,7 @@ DatabusConsumer receives the following configuration:
 | `BOOTSTRAP_SERVERS_CONFIG`   | The Kafka broker and port to listen. |
 | `GROUP_ID_CONFIG`            | The consumer group associated. |
 | `ENABLE_AUTO_COMMIT_CONFIG`  | If auto-commit will be enabled or not. |
-| `SESSION_TIMEOUT_MS_CONFIG`  | The heartbeat interval in ms to check if the Kakfa broker is alive. |
+| `SESSION_TIMEOUT_MS_CONFIG`  | The heartbeat interval in ms to check if the Kafka broker is alive. |
 | `CLIENT_ID_CONFIG`           | The related clientId. |
 
 DatabusProducer receives the following configuration:
