@@ -30,14 +30,14 @@ Maven:
 
 ```xml
 <dependency>
-  <groupId>com.opendxl.databus</groupId>
-  <artifactId>opendxldatabusclient-java-sdk</artifactId>
+  <groupId>com.opendxl</groupId>
+  <artifactId>dxldatabusclient</artifactId>
   <version>0.1.2</version>
 </dependency>
 ```
 or Gradle:
 ```groovy
-compile 'com.opendxl.streaming:opendxldatabusclient-java-sdk:0.1.2'
+compile 'com.opendxl:dxldatabusclient:0.1.2'
 ```
 
 ## Bugs and Feedback
