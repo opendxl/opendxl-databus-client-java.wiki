@@ -2,7 +2,6 @@
 
 **OpenDXL Databus Java Client Library**
 
-* [[Overview]]
 * [[Prerequisites]]
 * [Latest Release](https://github.com/opendxl/opendxl-databus-client-java/releases/latest)
 * [Documentation](https://opendxl.github.io/opendxl-databus-client-java/docs/index.html)
