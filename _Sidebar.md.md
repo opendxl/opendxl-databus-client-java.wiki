@@ -15,9 +15,9 @@
 
 **Examples**
 
-  * [CLI example](CLI-Example)
-  * [Basic producer-consumer example](Basic-producer-consumer-example)
-  * [Producer metrics example](Producer-metrics-sample)
-  * [Consumer metrics example](Consumer-metrics-sample)
-  * [Producer-Consumer with Transactions example](Transactions-producer-consumer-example)
+  * [CLI example](https://opendxl.github.io/opendxl-databus-client-java/docs/CLI-Example.html)
+  * [Basic producer-consumer example](https://opendxl.github.io/opendxl-databus-client-java/docs/Basic-producer-consumer-example.html)
+  * [Producer metrics example](https://opendxl.github.io/opendxl-databus-client-java/docs/Producer-metrics-sample.html)
+  * [Consumer metrics example](https://opendxl.github.io/opendxl-databus-client-java/docs/Consumer-metrics-sample.html)
+  * [Producer-Consumer with Transactions example](https://opendxl.github.io/opendxl-databus-client-java/docs/Transactions-producer-consumer-example.html)
 
